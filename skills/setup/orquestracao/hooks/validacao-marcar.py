@@ -21,7 +21,9 @@ path = d.get("agent_transcript_path") or ""
 if not isinstance(atype, str) or not isinstance(path, str):
     sys.exit(0)
 path = os.path.expanduser(path)
-if not sid or not atype or atype in ("revisor", "pesquisador", "varredor") or not os.path.isfile(path):
+# Instalado pelo plugin, o agent vem com o prefixo do plugin (jornada:revisor).
+nome = atype.rsplit(":", 1)[-1]
+if not sid or not atype or nome in ("revisor", "pesquisador", "varredor") or not os.path.isfile(path):
     sys.exit(0)
 pat = re.compile(r'"name":\s*"(Edit|Write|NotebookEdit|MultiEdit)"')
 editou = False

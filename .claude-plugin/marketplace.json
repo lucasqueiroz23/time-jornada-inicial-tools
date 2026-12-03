@@ -1,0 +1,12 @@
+{
+  "name": "time-jornada-inicial",
+  "description": "Marketplace do time Jornada Inicial para o Claude Code.",
+  "owner": { "name": "Time Jornada Inicial" },
+  "plugins": [
+    {
+      "name": "jornada",
+      "source": "./",
+      "description": "Skills e agents do time Jornada Inicial. Depois de instalar, rode /jornada:setup."
+    }
+  ]
+}

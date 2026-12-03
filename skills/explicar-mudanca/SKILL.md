@@ -103,13 +103,13 @@ Estes são os deslizes mais comuns de código gerado por IA. Use como lente, nã
 - **Duplicação**: lógica nova que já existia em outro lugar do projeto.
 - **Código morto ou sobra**: função não chamada, `TODO`, `print` de depuração, arquivo de rascunho.
 - **Mudança com efeito fora do diff**: migração de banco, contrato de API, variável de ambiente nova, permissão, dependência nova.
-- **Segurança**: segredo no código, entrada sem validação, consulta montada por concatenação. Para uma checagem completa, indique o `/security-check`.
+- **Segurança**: segredo no código, entrada sem validação, consulta montada por concatenação. Para uma checagem completa, indique o `/jornada:security-check`.
 
 ## Regras
 
 - Escreva em português, com frases completas.
 - Cite `arquivo:linha` sempre que falar de código. O relatório é um mapa para o diff: sem o endereço, quem revisa precisa procurar sozinho.
 - Afirme só o que foi conferido no código. Suposição vai marcada como "confirmar".
-- Explique, não julgue. Nada de "aprovado" ou "pode mergear": essa decisão é de quem revisa. Se a pessoa quiser um parecer, indique o `/revisar-pr` ou o agent `revisor-de-codigo`.
+- Explique, não julgue. Nada de "aprovado" ou "pode mergear": essa decisão é de quem revisa. Se a pessoa quiser um parecer, indique o `/jornada:revisar-pr` ou o agent `revisor-de-codigo`.
 - Não altere arquivos, não faça commit e não rode o código. Se encontrar um bug, ele vai para os pontos de atenção.
 - Ajuste o tamanho ao diff. Uma correção de três linhas cabe em um parágrafo e dois passos de roteiro. Seção sem conteúdo leva "Nenhum." em vez de ser inventada.

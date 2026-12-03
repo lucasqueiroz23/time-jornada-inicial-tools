@@ -30,7 +30,7 @@ print(json.dumps({
     "decision": "block",
     "reason": (
         f"Validação independente pendente (regra de orquestração do time): o subagente `{quem}` editou arquivos "
-        "e nenhum `revisor` rodou depois. Antes de encerrar: dispare o `revisor` com o alvo (paths ou `git diff`), "
+        "e nenhum `revisor` rodou depois. Antes de encerrar: dispare o `jornada:revisor` com o alvo (paths ou `git diff`), "
         "o brief original com o critério de pronto e os critérios de revisão, sem repassar o relatório do executor; "
         "depois cruze os dois resultados. Se a entrega não deve ser revisada (o usuário pediu para pular, ou as "
         "edições foram triviais e você já conferiu o diff inteiro), diga isso explicitamente ao usuário e encerre de novo."
