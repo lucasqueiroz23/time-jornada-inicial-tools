@@ -10,12 +10,14 @@ A janela principal (esta sessão) é a **coordenadora**: entende o pedido, decid
 
 ## O que delegar, e para quem
 
+Os agents vêm do plugin `jornada`, por isso o nome tem o prefixo: chame `jornada:revisor`, e não só `revisor`.
+
 | Tarefa | Agente | Modelo |
 |---|---|---|
-| Varrer muitos arquivos, contar, listar, extrair, checar padrão com critério objetivo, resumir um log, uma reunião ou um documento longo | `varredor` | Haiku |
-| Localizar código, mapear um fluxo, responder "onde" ou "como" lendo o repositório, pesquisar docs | `pesquisador` (ou `Explore`) | Sonnet |
-| Implementar mudança já delimitada, escrever testes, corrigir bug com reprodução conhecida, rodar e interpretar uma suíte | `executor` | Sonnet |
-| Revisar um diff ou branch contra critérios dados (bugs, convenções, segurança, spec) | `revisor` | Sonnet |
+| Varrer muitos arquivos, contar, listar, extrair, checar padrão com critério objetivo, resumir um log, uma reunião ou um documento longo | `jornada:varredor` | Haiku |
+| Localizar código, mapear um fluxo, responder "onde" ou "como" lendo o repositório, pesquisar docs | `jornada:pesquisador` (ou `Explore`) | Sonnet |
+| Implementar mudança já delimitada, escrever testes, corrigir bug com reprodução conhecida, rodar e interpretar uma suíte | `jornada:executor` | Sonnet |
+| Revisar um diff ou branch contra critérios dados (bugs, convenções, segurança, spec) | `jornada:revisor` | Sonnet |
 | Sub-tarefa que exige o mesmo julgamento da coordenadora (arquitetura, código financeiro crítico, spec ambígua) | fazer na própria janela, ou `general-purpose` passando `model` com o mesmo modelo da janela | igual à janela |
 
 Regra de bolso: se o critério de pronto cabe em duas linhas, é Haiku ou Sonnet. Se precisa de bom senso, é da janela.
@@ -30,7 +32,7 @@ Todo prompt de subagente traz, nesta ordem: **contexto** (o que é o projeto e p
 - Se o subagente editou arquivos, a entrega ainda não está pronta: passa pela validação independente abaixo.
 
 ## Validação independente (obrigatória)
-Toda entrega de subagente que **editou arquivos** passa por um `revisor` antes de chegar ao usuário. O revisor recebe o alvo (paths ou `git diff`), o brief original com o critério de pronto e os critérios de revisão. Não recebe o relatório do executor, de propósito: ele verifica a mudança, não o relato. Quando houver testes ou lint no escopo, o revisor roda por conta própria.
+Toda entrega de subagente que **editou arquivos** passa por um `jornada:revisor` antes de chegar ao usuário. O revisor recebe o alvo (paths ou `git diff`), o brief original com o critério de pronto e os critérios de revisão. Não recebe o relatório do executor, de propósito: ele verifica a mudança, não o relato. Quando houver testes ou lint no escopo, o revisor roda por conta própria.
 
 A coordenadora cruza os dois resultados:
 - Revisor aprovou e a conferência barata bate: reporta ao usuário, dizendo que passou por revisão independente.

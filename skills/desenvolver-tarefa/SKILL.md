@@ -53,7 +53,7 @@ Diga em poucas frases o que você entendeu da tarefa e de onde veio cada informa
 ### 3. Prepare o repositório
 
 - Confirme que a pasta atual é um repositório git e que é o projeto que a tarefa altera. Se não der para saber, pergunte.
-- Confira se a skill `tlc-spec-lean` está disponível na sessão. Se não estiver, avise que ela é instalada pelo `/setup` do repositório de ferramentas do time e pare.
+- Confira se a skill `tlc-spec-lean` está disponível na sessão. Se não estiver, avise que ela vem no plugin `jornada` do time, que precisa estar instalado e ativo, e pare.
 - Veja se já existe trabalho desta tarefa em `.specs/features/`. Se existir, o trabalho está sendo retomado: siga o lean a partir de onde os arquivos e o `git log` mostram que ele parou, em vez de planejar de novo.
 - Se a pasta da tarefa tem `spec.md` ou `tasks.md` em vez de `plan.md`, ela foi começada com o `tlc-spec-driven`, que o time usava antes. Os formatos não se convertem: mostre isso à pessoa e pergunte se ela quer terminar à mão o que falta ou recomeçar a tarefa pelo lean.
 - Olhe o `git status`. Se houver mudanças pendentes que não são desta tarefa, ou se a branch atual for de outra tarefa, mostre isso e pergunte como seguir. Não misture nem descarte o trabalho que já está lá.

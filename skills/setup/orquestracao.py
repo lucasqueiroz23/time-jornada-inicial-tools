@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Instala, verifica ou remove o kit de orquestração na pasta pessoal do Claude Code.
 
-O kit tem três partes, além dos agents (que o setup copia como qualquer outro):
+O kit tem três partes, além dos agents, que vêm no plugin:
   - a regra, copiada para rules/orquestracao.md;
   - quatro hooks, copiados para hooks/;
   - entradas em settings.json: os hooks e duas variáveis de ambiente.
@@ -36,7 +36,9 @@ HOOKS = [
     # (arquivo, evento, matcher)
     ("validacao-gate.py", "Stop", None),
     ("subagente-contrato.sh", "SubagentStart", None),
-    ("validacao-limpar.py", "SubagentStart", "revisor"),
+    # O agent do plugin se chama jornada:revisor. O matcher aceita também o
+    # nome antigo, de quem ainda tem a cópia em agents/ da pasta pessoal.
+    ("validacao-limpar.py", "SubagentStart", "^(jornada:)?revisor$"),
     ("validacao-marcar.py", "SubagentStop", None),
 ]
 ENV = {
@@ -121,6 +123,20 @@ def tem_hook(dados, nome, evento):
     return False
 
 
+def atualizar_matcher(dados, nome, evento, matcher):
+    """Acerta o matcher de um hook do kit que já estava registrado. Instalações
+    anteriores ao plugin gravaram o matcher "revisor", que não reconhece o
+    jornada:revisor com certeza. Devolve True se alterou."""
+    alterou = False
+    for grupo in (dados.get("hooks") or {}).get(evento) or []:
+        if not any(e_do_kit(h.get("command"), nome) for h in grupo.get("hooks") or []):
+            continue
+        if matcher and grupo.get("matcher") != matcher:
+            grupo["matcher"] = matcher
+            alterou = True
+    return alterou
+
+
 def gravar_settings(dados):
     existia = os.path.exists(SETTINGS)
     if existia:
@@ -187,6 +203,9 @@ def instalar(substituir):
     hooks = dados.setdefault("hooks", {})
     for nome, evento, matcher in HOOKS:
         if tem_hook(dados, nome, evento):
+            if atualizar_matcher(dados, nome, evento, matcher):
+                print("config atualizado %s (%s): matcher %s" % (nome, evento, matcher))
+                mudou = True
             continue
         if nome in pulados:
             print("config pulado %s (%s): o arquivo em hooks/ não é o do kit" % (nome, evento))
